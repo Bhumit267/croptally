@@ -2,7 +2,7 @@
 
 **Crop market intelligence and selling decisions for Rajasthan.** Compare tomato, onion and potato prices across wholesale markets, account for selling costs, and see how the decision changes under forecast uncertainty.
 
-[Open the live demo](https://croptally.vercel.app/) · [API documentation](https://croptally-api.vercel.app/docs) · [Power BI project](powerbi/CropTally.pbip) · [Data sources](docs/DATA_SOURCES.md)
+[Open the live demo](https://croptally.vercel.app/) · [API documentation](https://croptally-api.vercel.app/docs) · [Power BI and walkthrough downloads](https://github.com/Bhumit267/croptally/releases/tag/v1.0.0) · [Data sources](docs/DATA_SOURCES.md)
 
 ![CropTally market overview showing Rajasthan crop metrics and reported prices](docs/assets/overview.png)
 

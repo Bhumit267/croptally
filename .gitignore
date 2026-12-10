@@ -18,3 +18,4 @@ test-results/
 .render/
 /frontend/AGENTS.md
 /powerbi/**/.pbi/
+/powerbi/*.pbix

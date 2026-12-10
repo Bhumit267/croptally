@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from croptally.db import connect
 
-app = FastAPI(title="CropTally", version="0.1.0")
+app = FastAPI(title="CropTally", version="1.0.0")
 origins = os.getenv("CROPTALLY_WEB_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000")
 app.add_middleware(
     CORSMiddleware, allow_origins=[origin.strip() for origin in origins.split(",") if origin.strip()],
