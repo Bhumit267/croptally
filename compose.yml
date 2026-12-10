@@ -1,0 +1,19 @@
+name: croptally
+services:
+  db:
+    image: postgres:17-alpine
+    ports:
+      - "127.0.0.1:55432:5432"
+    environment:
+      POSTGRES_DB: croptally
+      POSTGRES_USER: croptally
+      POSTGRES_PASSWORD: croptally
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U croptally -d croptally"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  postgres:
