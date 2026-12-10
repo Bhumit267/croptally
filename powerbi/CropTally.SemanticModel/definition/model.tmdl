@@ -1,0 +1,17 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Market prices"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Market prices'
+ref table DateTableTemplate_4115816f-b0ea-4b5f-9a43-fe526df17c09
+ref table LocalDateTable_0a216c51-c68f-4e69-bb0c-33e1e5e9c03e

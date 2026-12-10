@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "MarketDetails",
+  "position": {
+    "x": 255,
+    "y": 416,
+    "z": 1416,
+    "height": 280,
+    "width": 1005,
+    "tabOrder": 416
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Market prices"
+                    }
+                  },
+                  "Property": "District"
+                }
+              },
+              "queryRef": "Market prices.District",
+              "nativeQueryRef": "District"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Market prices"
+                    }
+                  },
+                  "Property": "Market"
+                }
+              },
+              "queryRef": "Market prices.Market",
+              "nativeQueryRef": "Market"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Market prices"
+                    }
+                  },
+                  "Property": "Commodity"
+                }
+              },
+              "queryRef": "Market prices.Commodity",
+              "nativeQueryRef": "Commodity"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Market prices"
+                    }
+                  },
+                  "Property": "Reporting observations"
+                }
+              },
+              "queryRef": "Market prices.Reporting observations",
+              "nativeQueryRef": "Reporting observations"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Market prices"
+                    }
+                  },
+                  "Property": "Weighted modal price"
+                }
+              },
+              "queryRef": "Market prices.Weighted modal price",
+              "nativeQueryRef": "Weighted modal price"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Market prices"
+                    }
+                  },
+                  "Property": "Mean monthly volatility"
+                }
+              },
+              "queryRef": "Market prices.Mean monthly volatility",
+              "nativeQueryRef": "Mean monthly volatility"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

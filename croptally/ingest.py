@@ -51,7 +51,7 @@ def archive_rows(start_year, end_year):
             path = DATA / "raw" / REVISION / filename
             manifest_path = path.with_suffix(".json")
             url = f"{ARCHIVE}/resolve/{REVISION}/data/mandi_daily_by_year/{filename}"
-            if not path.exists():
+            if not path.is_file() or not manifest_path.is_file():
                 with client.stream("GET", url) as response:
                     response.raise_for_status()
                     digest = save_bytes(path, response.iter_bytes())
@@ -204,6 +204,12 @@ def ingest(source, rows):
             raise ValueError("No valid Rajasthan observations to publish")
         with connect() as conn, conn.cursor() as cursor:
             cursor.execute("SELECT pg_advisory_xact_lock(77461302)")
+            newer = cursor.execute(
+                "SELECT 1 FROM ingestion_runs WHERE source=%s AND id>%s AND status='succeeded' LIMIT 1",
+                (source, run_id),
+            ).fetchone()
+            if newer:
+                raise ValueError("A newer run already published this source")
             cursor.execute("CREATE TEMP TABLE staged (LIKE observations INCLUDING DEFAULTS) ON COMMIT DROP")
             with cursor.copy(
                 "COPY staged (district,market,commodity,variety,grade,observed_on,"

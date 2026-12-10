@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "PriceTimeline",
+  "position": {
+    "x": 255,
+    "y": 138,
+    "z": 1138,
+    "height": 328,
+    "width": 1005,
+    "tabOrder": 138
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Market prices"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Market prices.Month",
+              "nativeQueryRef": "Month",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Market prices"
+                    }
+                  },
+                  "Property": "Commodity"
+                }
+              },
+              "queryRef": "Market prices.Commodity",
+              "nativeQueryRef": "Commodity"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Market prices"
+                    }
+                  },
+                  "Property": "Weighted modal price"
+                }
+              },
+              "queryRef": "Market prices.Weighted modal price",
+              "nativeQueryRef": "Weighted modal price"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Market prices"
+                  }
+                },
+                "Property": "Month"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

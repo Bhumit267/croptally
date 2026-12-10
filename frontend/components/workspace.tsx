@@ -130,7 +130,8 @@ export default function Workspace({ view }: { view: View }) {
               <td>{rupees(row.minimum)}</td><td>{rupees(row.modal)}</td><td>{rupees(row.maximum)}</td><td>{row.source === "official" ? "OGD" : "Historical archive"}</td></tr>)}
           </tbody></table></div></details>}
       </section>}
-      {view === "compare" && current && <ComparePanel key={`${crop}:${seriesId(current)}`} crop={crop} origin={current} />}
+      {view === "compare" && current && <ComparePanel key={`${crop}:${seriesId(current)}:${current.last_report}`}
+        crop={crop} origin={current} />}
       {view === "forecasts" && current && <ForecastPanel crop={crop} series={current} through={through} history={records} />}
       {view === "analytics" && <AnalyticsPanel result={analytics.value} loading={analytics.loading} error={analytics.error} />}
       <footer className="foot"><CircleHelp size={16} aria-hidden /> Wholesale modal prices are reference values. Actual sale proceeds depend on quality, negotiations and costs.</footer>

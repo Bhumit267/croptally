@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "CommodityFilter",
+  "position": {
+    "x": 20,
+    "y": 18,
+    "z": 1018,
+    "height": 130,
+    "width": 216,
+    "tabOrder": 18
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Market prices"
+                    }
+                  },
+                  "Property": "Commodity"
+                }
+              },
+              "queryRef": "Market prices.Commodity",
+              "nativeQueryRef": "Commodity",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

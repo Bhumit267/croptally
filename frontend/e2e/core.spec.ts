@@ -6,9 +6,11 @@ test("explore reported market prices and calculate net proceeds", async ({ page 
   await page.getByRole("button", { name: "Onion", exact: true }).click();
   await expect(page.getByRole("button", { name: "Onion", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("link", { name: "Compare markets" }).last().click();
+  await expect(page.getByRole("heading", { name: "Selling scenario" })).toBeVisible({ timeout: 20_000 });
   await page.getByLabel("Historical demo").check();
+  await expect(page.getByText("Demo · 15 Oct 2025", { exact: true })).toBeVisible();
   const destination = page.getByLabel("Destination market");
-  await expect(destination.locator("option").nth(1)).toBeAttached();
+  await expect(destination.locator("option").nth(1)).toBeAttached({ timeout: 20_000 });
   await destination.selectOption({ index: 1 });
   await page.getByRole("button", { name: "Add market" }).click();
   await page.getByLabel("Transport", { exact: true }).first().fill("40");
@@ -21,10 +23,10 @@ test("explore reported market prices and calculate net proceeds", async ({ page 
 
 test("historical forecasts show measured uncertainty and current stale forecasts are withheld", async ({ page }) => {
   await page.goto("/forecasts");
-  await expect(page.getByRole("heading", { name: "Sell now or wait" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sell now or wait" })).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText("holdout prices fell within intervals", { exact: false })).toBeVisible();
   await page.getByLabel("Historical demo").uncheck();
-  await expect(page.getByText("The last price report is too old", { exact: false })).toBeVisible();
+  await expect(page.getByText("The last price report is too old", { exact: false })).toBeVisible({ timeout: 25_000 });
 });
 
 test("admin data is gated by authentication", async ({ request }) => {

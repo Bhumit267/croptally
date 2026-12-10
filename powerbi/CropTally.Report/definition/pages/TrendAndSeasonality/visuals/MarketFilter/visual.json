@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "MarketFilter",
+  "position": {
+    "x": 20,
+    "y": 428,
+    "z": 1428,
+    "height": 268,
+    "width": 216,
+    "tabOrder": 428
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Market prices"
+                    }
+                  },
+                  "Property": "Market"
+                }
+              },
+              "queryRef": "Market prices.Market",
+              "nativeQueryRef": "Market",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

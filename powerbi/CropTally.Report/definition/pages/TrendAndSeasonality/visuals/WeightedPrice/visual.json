@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "WeightedPrice",
+  "position": {
+    "x": 915,
+    "y": 18,
+    "z": 1018,
+    "height": 102,
+    "width": 345,
+    "tabOrder": 18
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Market prices"
+                    }
+                  },
+                  "Property": "Weighted modal price"
+                }
+              },
+              "queryRef": "Market prices.Weighted modal price",
+              "nativeQueryRef": "Weighted modal price"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

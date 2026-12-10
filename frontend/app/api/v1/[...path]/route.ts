@@ -17,11 +17,16 @@ async function forward(request: NextRequest, { params }: { params: Promise<{path
     headers.set("authorization", authorization);
   }
   try {
+    const publicRead = method === "GET" && route !== "account" && !route.startsWith("admin/");
     const result = await fetch(`${backend.replace(/\/$/, "")}/api/v1/${route}${request.nextUrl.search}`, {
-      method, headers, cache: "no-store",
+      method, headers,
+      ...(publicRead ? { next: { revalidate: 120 } } : { cache: "no-store" as const }),
       body: method === "POST" ? await request.text() : undefined,
       signal: AbortSignal.timeout(20_000),
     });
+    if (!result.headers.get("content-type")?.includes("application/json")) {
+      return Response.json({ detail: "The market service returned an unexpected response." }, { status: 502 });
+    }
     return new Response(result.body, { status: result.status, headers: {
       "content-type": "application/json", "cache-control": "no-store",
     } });

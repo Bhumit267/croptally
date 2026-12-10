@@ -1,0 +1,4 @@
+relationship eb2823db-c887-4ccd-8fc5-6aa7e0f3395b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Market prices'.Month
+	toColumn: LocalDateTable_0a216c51-c68f-4e69-bb0c-33e1e5e9c03e.Date

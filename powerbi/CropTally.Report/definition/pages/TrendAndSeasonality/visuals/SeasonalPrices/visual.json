@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "SeasonalPrices",
+  "position": {
+    "x": 255,
+    "y": 483,
+    "z": 1483,
+    "height": 213,
+    "width": 1005,
+    "tabOrder": 483
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Market prices"
+                    }
+                  },
+                  "Property": "Month of year"
+                }
+              },
+              "queryRef": "Market prices.Month of year",
+              "nativeQueryRef": "Month of year",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Market prices"
+                    }
+                  },
+                  "Property": "Commodity"
+                }
+              },
+              "queryRef": "Market prices.Commodity",
+              "nativeQueryRef": "Commodity"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Market prices"
+                    }
+                  },
+                  "Property": "Weighted modal price"
+                }
+              },
+              "queryRef": "Market prices.Weighted modal price",
+              "nativeQueryRef": "Weighted modal price"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

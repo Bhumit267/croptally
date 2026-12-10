@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CropTally"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a0b1d50c-15ef-45b7-82d7-b15a2cd247dd"
+  }
+}

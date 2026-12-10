@@ -1,0 +1,140 @@
+table 'Market prices'
+	lineageTag: 92779099-83d4-4e4c-94d8-b7bc0570223c
+
+	measure 'Weighted modal price' = DIVIDE(SUMX('Market prices', 'Market prices'[Average modal] * 'Market prices'[Reporting days]), SUM('Market prices'[Reporting days]))
+		formatString: ₹#,##0.00
+		lineageTag: ce6b42f0-4c33-400a-a2ee-594078b94a80
+
+	measure 'Reporting observations' = SUM('Market prices'[Reporting days])
+		formatString: #,##0
+		lineageTag: 01b1107c-6bd7-418d-a386-8933e6c52fa3
+
+	measure 'Reporting markets' = DISTINCTCOUNT('Market prices'[Market key])
+		formatString: #,##0
+		lineageTag: 1e8136dd-b128-4948-a461-43e88a34d555
+
+	measure 'Reporting completeness' = DIVIDE(SUM('Market prices'[Reporting days]), SUMX('Market prices', DAY(EOMONTH('Market prices'[Month], 0))))
+		formatString: 0.0%
+		lineageTag: 1f38d927-e387-406f-a99b-858719b90ccb
+
+	measure 'Mean monthly volatility' = AVERAGE('Market prices'[Volatility])
+		formatString: ₹#,##0.00
+		lineageTag: 72b8383c-5b4a-4261-b536-3ff5a2e72c6d
+
+	column District
+		dataType: string
+		lineageTag: 8f565e12-267a-4ded-9e5a-03e6c675598c
+		summarizeBy: none
+		sourceColumn: district
+
+	column Market
+		dataType: string
+		lineageTag: cea951be-18d9-4f28-b426-9358e28a5e6f
+		summarizeBy: none
+		sourceColumn: market
+
+	column Commodity
+		dataType: string
+		lineageTag: 5b5a3f0c-c136-465c-b080-d35783e72d95
+		summarizeBy: none
+		sourceColumn: commodity
+
+	column Variety
+		dataType: string
+		lineageTag: fee30d51-7b6f-48b7-9d2b-7450b422413d
+		summarizeBy: none
+		sourceColumn: variety
+
+	column Grade
+		dataType: string
+		lineageTag: ed719a44-a7bf-4316-92cb-a0a6a5ca832d
+		summarizeBy: none
+		sourceColumn: grade
+
+	column Month
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: 97fa08d3-6626-48f2-96e4-ff739dd2fb26
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: eb2823db-c887-4ccd-8fc5-6aa7e0f3395b
+			defaultHierarchy: LocalDateTable_0a216c51-c68f-4e69-bb0c-33e1e5e9c03e.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Reporting days'
+		dataType: int64
+		lineageTag: 805d028b-5cd7-4b59-b6e1-22914006a5e2
+		summarizeBy: sum
+		sourceColumn: reporting_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Average modal'
+		dataType: double
+		lineageTag: dc20cbe3-eb73-41ae-ade7-7eded0737035
+		summarizeBy: sum
+		sourceColumn: average_modal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Median modal'
+		dataType: double
+		lineageTag: fcc4dba3-0683-416f-95aa-a1abeddeffa9
+		summarizeBy: sum
+		sourceColumn: median_modal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Volatility
+		dataType: double
+		lineageTag: b21311be-5f26-434e-828f-921389611029
+		summarizeBy: sum
+		sourceColumn: volatility
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lowest price'
+		dataType: double
+		lineageTag: 11e7ad19-fe45-468a-9a2b-256a72dd3c6f
+		summarizeBy: sum
+		sourceColumn: lowest_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Highest price'
+		dataType: double
+		lineageTag: 9455c1aa-87d9-47b4-9f66-344bb8acb291
+		summarizeBy: sum
+		sourceColumn: highest_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Market key'
+		dataType: string
+		lineageTag: bf886918-0e57-41e4-a610-4300ee464cd4
+		summarizeBy: none
+		sourceColumn: market_key
+
+	column 'Month of year'
+		dataType: string
+		lineageTag: 37b14946-399f-4710-8ea2-c6600243a8a9
+		summarizeBy: none
+		sourceColumn: month_label
+
+	partition 'Market prices' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://github.com/Bhumit267/croptally/releases/download/data-2026-04-20/monthly_prices.csv"), [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"month", type date}, {"reporting_days", Int64.Type}, {"average_modal", type number}, {"median_modal", type number}, {"volatility", type number}, {"lowest_price", type number}, {"highest_price", type number}}, "en-IN"),
+				    MarketKey = Table.AddColumn(Types, "market_key", each [district] & " / " & [market], type text),
+				    MonthLabel = Table.AddColumn(MarketKey, "month_label", each Date.ToText([month], "MM MMM", "en-IN"), type text)
+				in
+				    MonthLabel
+
+	annotation PBI_ResultType = Table
