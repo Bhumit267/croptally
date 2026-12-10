@@ -1,5 +1,6 @@
 import argparse
 import json
+from datetime import date
 from pathlib import Path
 
 from croptally.db import connect, migrate
@@ -33,8 +34,12 @@ def main():
     archive.add_argument("--start-year", type=int, default=2021)
     archive.add_argument("--end-year", type=int, default=2026)
     commands.add_parser("refresh")
+    commands.add_parser("backtest")
     report = commands.add_parser("export-bi")
     report.add_argument("--directory", type=Path, default=Path("artifacts/bi"))
+    forecast = commands.add_parser("forecast")
+    forecast.add_argument("--as-of", type=date.fromisoformat)
+    forecast.add_argument("--demo", action="store_true")
     args = parser.parse_args()
     if args.command == "migrate":
         migrate()
@@ -48,6 +53,15 @@ def main():
         print(json.dumps(ingest("official", official_rows())))
     elif args.command == "export-bi":
         export_bi(args.directory)
+    elif args.command == "backtest":
+        from croptally.backtest import compare_strategies
+
+        print(json.dumps(compare_strategies(), default=str, indent=2))
+    elif args.command == "forecast":
+        from croptally.forecast import DEMO_DATE, publish
+
+        migrate()
+        publish(args.as_of or (DEMO_DATE if args.demo else date.today()), retrospective=args.demo)
 
 
 if __name__ == "__main__":

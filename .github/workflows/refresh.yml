@@ -1,0 +1,38 @@
+name: Refresh verified market prices
+on:
+  schedule:
+    - cron: '45 16 * * *'
+  workflow_dispatch:
+concurrency:
+  group: market-refresh
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      OGD_API_KEY: ${{ secrets.OGD_API_KEY }}
+      DATABASE_URL: ${{ secrets.CROPTALLY_WRITER_DATABASE_URL }}
+    steps:
+      - name: Check source configuration
+        id: config
+        shell: bash
+        run: |
+          if [[ -n "$OGD_API_KEY" && -n "$DATABASE_URL" ]]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Archive mode. The current-feed key or writer connection is missing.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.config.outputs.ready == 'true'
+      - uses: astral-sh/setup-uv@v6
+        if: steps.config.outputs.ready == 'true'
+        with:
+          enable-cache: true
+      - if: steps.config.outputs.ready == 'true'
+        run: uv sync --locked --python 3.13 --group ml
+      - if: steps.config.outputs.ready == 'true'
+        run: uv run --group ml python -m croptally refresh
+      - if: steps.config.outputs.ready == 'true'
+        run: uv run --group ml python -m croptally forecast
