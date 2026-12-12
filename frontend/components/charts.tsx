@@ -9,6 +9,8 @@ export function PriceChart({ data, label, window }: {
   data: Datum[]; label: string; window?: [number, number];
 }) {
   const points = window ? data.map(point => ({ ...point, time: Date.parse(point.day) })) : data;
+  const ticks = window ? Array.from({ length: 5 }, (_, index) =>
+    window[0] + (window[1] - window[0]) * index / 4) : undefined;
   const axisDate = (value: string | number) =>
     typeof value === "number" ? new Date(value).toISOString() : value;
   return <div className="chart" role="img" aria-label={label}>
@@ -19,7 +21,8 @@ export function PriceChart({ data, label, window }: {
         </linearGradient></defs>
         <CartesianGrid vertical={false} stroke="#e4ebe4" strokeDasharray="4 5" />
         <XAxis dataKey={window ? "time" : "day"} type={window ? "number" : "category"}
-          domain={window} scale={window ? "utc" : "auto"} allowDataOverflow={Boolean(window)}
+          domain={window} scale={window ? "linear" : "auto"} ticks={ticks}
+          interval="preserveStartEnd" allowDataOverflow={Boolean(window)}
           minTickGap={34} tickFormatter={(day) => dateLabel(axisDate(day))} tickLine={false}
           axisLine={false} tickMargin={10} tick={{ fontSize: 11, fill: "#566760" }} />
         <YAxis width={66} domain={[0, "auto"]} tickFormatter={(value) => rupees(value)} tickLine={false}
