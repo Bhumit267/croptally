@@ -5,19 +5,26 @@ import { dateLabel, rupees } from "./data";
 
 export type Datum = { day: string; price?: number; predicted?: number; range?: [number, number] };
 
-export function PriceChart({ data, label }: { data: Datum[]; label: string }) {
+export function PriceChart({ data, label, window }: {
+  data: Datum[]; label: string; window?: [number, number];
+}) {
+  const points = window ? data.map(point => ({ ...point, time: Date.parse(point.day) })) : data;
+  const axisDate = (value: string | number) =>
+    typeof value === "number" ? new Date(value).toISOString() : value;
   return <div className="chart" role="img" aria-label={label}>
     <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-      <ComposedChart data={data} margin={{ top: 8, right: 14, bottom: 0, left: 2 }}>
+      <ComposedChart data={points} margin={{ top: 8, right: 14, bottom: 0, left: 2 }}>
         <defs><linearGradient id="price-shade" x1="0" x2="0" y1="0" y2="1">
           <stop offset="0%" stopColor="#2d8064" stopOpacity={0.23}/><stop offset="100%" stopColor="#2d8064" stopOpacity={0.02}/>
         </linearGradient></defs>
         <CartesianGrid vertical={false} stroke="#e4ebe4" strokeDasharray="4 5" />
-        <XAxis dataKey="day" minTickGap={34} tickFormatter={(day) => dateLabel(day)} tickLine={false}
+        <XAxis dataKey={window ? "time" : "day"} type={window ? "number" : "category"}
+          domain={window} scale={window ? "utc" : "auto"} allowDataOverflow={Boolean(window)}
+          minTickGap={34} tickFormatter={(day) => dateLabel(axisDate(day))} tickLine={false}
           axisLine={false} tickMargin={10} tick={{ fontSize: 11, fill: "#566760" }} />
         <YAxis width={66} domain={[0, "auto"]} tickFormatter={(value) => rupees(value)} tickLine={false}
           axisLine={false} tick={{ fontSize: 11, fill: "#566760" }} />
-        <Tooltip labelFormatter={(value) => dateLabel(typeof value === "string" ? value : null, true)} formatter={(value) => (
+        <Tooltip labelFormatter={(value) => dateLabel(typeof value === "string" || typeof value === "number" ? axisDate(value) : null, true)} formatter={(value) => (
           Array.isArray(value) ? value.map(item => rupees(Number(item))).join(" – ") : rupees(Number(value))
         )} contentStyle={{ borderRadius: 12, borderColor: "#dce8df", fontSize: 13 }} />
         <Area type="linear" dataKey="range" name="Estimated range" stroke="none" fill="#a1c7af" fillOpacity={0.44} />
