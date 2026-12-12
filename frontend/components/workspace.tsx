@@ -67,9 +67,6 @@ export default function Workspace({ view }: { view: View }) {
   const records = history.value?.rows ?? [];
   const last = records.at(-1);
   const previous = records.at(-2);
-  const windowEnd = through ?? current?.last_report;
-  const endTime = windowEnd ? Date.parse(windowEnd) : undefined;
-  const windowStart = endTime === undefined ? undefined : endTime - (days - 1) * 86_400_000;
   const change = last && previous && Number(previous.modal) ? (Number(last.modal) / Number(previous.modal) - 1) * 100 : undefined;
   const selectedLabel = current ? `${current.market} · ${current.variety} · ${current.grade}` : "Selected market";
 
@@ -126,13 +123,11 @@ export default function Workspace({ view }: { view: View }) {
             <option value={30}>30 days</option><option value={90}>90 days</option><option value={365}>1 year</option></select></div>
         {history.error ? <Notice error>{history.error}</Notice> : records.length > 1
           ? <PriceChart data={records.map(row => ({ day: row.observed_on, price: Number(row.modal) }))}
-              window={windowStart !== undefined && endTime !== undefined ? [windowStart, endTime] : undefined}
               label={`${crop} modal price over time in ${current?.market}`} />
           : <Notice>{history.loading ? "Loading observations…" : "The selected window has too few reports to chart."}</Notice>}
-        {windowStart !== undefined && last && <p className="form-note">
-          Window {dateLabel(new Date(windowStart).toISOString(), true)} to {dateLabel(windowEnd, true)}.
-          {" "}{records.length} reported {records.length === 1 ? "date" : "dates"} for this series
-          {" "}from {dateLabel(records[0].observed_on, true)} to {dateLabel(last.observed_on, true)}.
+        {current && <p className="form-note">
+          Available {crop.toLowerCase()} price records for this market, variety and grade cover
+          {" "}{dateLabel(current.first_report, true)} to {dateLabel(current.last_report, true)}.
         </p>}
         {records.length > 0 && <details className="details"><summary>View the latest reported prices</summary><div className="table-scroll">
           <table><thead><tr><th>Reporting date</th><th>Minimum</th><th>Modal</th><th>Maximum</th><th>Source</th></tr></thead><tbody>
